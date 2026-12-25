@@ -1,0 +1,3 @@
+- `carro.glb`: Car Concept, Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0 (cores e peças alteradas).
+- `classico.glb`: Toy Car, Guido Odendahl e Eric Chadwick, CC0.
+- `t/`: texturas da Poly Haven, CC0.

@@ -9,3 +9,4 @@ h1{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(90px,16svh,
 @media(max-width:800px){.g{grid-template-columns:1fr}.a{grid-row:auto;aspect-ratio:4/5}.c{grid-column:1;aspect-ratio:4/3}h1{font-size:min(43vw,40svh);bottom:24svh}}
 header .bt{top:90px}
 h1>span{white-space:nowrap}@media(max-width:800px){h1{font-size:min(35vw,34svh)}}
+.nv>div{top:92px}
