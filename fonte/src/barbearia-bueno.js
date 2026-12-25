@@ -1,0 +1,11 @@
+import{$,correr,passo,calmo}from'./comum.js';import{arranca}from'./arranque.js';arranca('Olá! Vi o site da Bueno e queria marcar.');
+const c=$('#c'),x=c.getContext('2d'),tx=$('.txt');let W,H,D,P=[],mx=-1,my=-1,px=-1,py=-1,k=-1;
+// cada cabelo guarda o comprimento; a máquina corta-o
+function monta(){D=Math.min(devicePixelRatio,1.5);W=innerWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;const g=W<800?7:8;P=[];for(let y=-10;y<H+20;y+=g)for(let X=-10;X<W+10;X+=g){const n=Math.sin(X*.006+y*.004)+Math.sin(y*.009-X*.003);P.push({x:X+Math.random()*g,y:y+Math.random()*g,a:1.25+n*.5+Math.random()*.35,l:1,m:1,c:12+Math.random()*26|0})}k=-1}monta();let lw=W;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;monta()}});
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();px=mx;py=my;mx=e.clientX-r.left;my=e.clientY-r.top;if(px<0)return;const R=W<800?44:64,n=Math.ceil(Math.hypot(mx-px,my-py)/20)||1;for(let i=1;i<=n;i++){const X=px+(mx-px)*i/n,Y=py+(my-py)*i/n;for(const p of P){const d=Math.hypot(p.x-X,p.y-Y);if(d<R*1.5)p.m=Math.min(p.m,d<R?0:(d-R)/(R*.5))}}},{passive:true});
+correr($('#corte'),(p,v,t)=>{const f=passo(.04,.86,p),y0=H*1.45-f*H*1.95;tx.style.setProperty('--k',passo(.44,.5,p));let mexe=false;
+ for(const q of P){const d=(y0-q.y)/(H*.42)+.5,al=Math.min(q.m,d<0?0:d>1?1:d);const n=q.l+(al-q.l)*(calmo?1:.22);if(Math.abs(n-q.l)>.002)mexe=true;q.l=n}
+ if(!mexe&&k==1&&mx<0)return;k=1;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.lineCap='round';
+ for(let b=0;b<4;b++){x.strokeStyle=['#0c0a09','#191412','#2a211c','#3b2e26'][b];x.lineWidth=[5.4,4.8,3.6,2][b];x.beginPath();for(let i=b;i<P.length;i+=4){const q=P[i];if(q.l<.02)continue;const L=38*q.l,a=q.a+(calmo?0:Math.sin(t*1.1+q.x*.01)*.06);x.moveTo(q.x,q.y);x.quadraticCurveTo(q.x+Math.cos(a)*L*.6,q.y+Math.sin(a)*L*.4,q.x+Math.cos(a+.25)*L,q.y+Math.sin(a+.25)*L)}x.stroke()}
+ if(mx>=0){x.save();x.translate(mx,my);x.rotate(-.35);x.fillStyle='#d9dbe0';x.fillRect(-34,-14,68,16);x.fillStyle='#7c8089';for(let i=-32;i<34;i+=5)x.fillRect(i,-22,2.6,10);x.fillStyle='#111';x.beginPath();x.roundRect(-27,2,54,120,14);x.fill();x.fillStyle='#efb23a';x.fillRect(-5,30,10,30);x.restore()}});
+c.addEventListener('pointerleave',()=>{mx=my=-1;k=0});

@@ -1,0 +1,4 @@
+import{$,$$,correr,passo,calmo}from'./comum.js';import{arranca}from'./arranque.js';arranca('Olá! Queria marcar na Régua.');
+const h=$('h1'),la=$('.las'),n=$('b',la),V=[[-1,6,-7],[2,-9,9],[-2,8,6],[3,-6,-10],[-1,10,8],[2,-8,-5],[-2,7,11]];let i=0;$$('h1>span').forEach(s=>s.innerHTML=[...s.textContent].map(c=>{const v=V[i++%7];return`<span class="lt" style="--x:${v[0]}vw;--y:${v[1]*.55}vw;--r:${v[2]}deg">${c}</span>`}).join(''));
+const e=$('.esc');e.innerHTML=Array.from({length:10},(_,i)=>`<i style="position:absolute;left:calc(${i*10}vw + 7px);top:6px;font-style:normal;font-weight:800;font-size:26px;line-height:1">${i*10}</i>`).join('');let mx=innerWidth*.62,x=0;$('.palco').addEventListener('pointermove',q=>mx=q.clientX,{passive:true});
+correr($('#reg'),(p,v,t)=>{h.style.setProperty('--k',1-passo(.04,.62,p));x+=(mx+(calmo?0:Math.sin(t*.7)*8)-x)*.14;la.style.transform=`translateX(${x}px)`;n.textContent=(x/innerWidth*100).toFixed(1).replace('.',',')});

@@ -1,0 +1,2 @@
+import{$,correr,passo}from'./comum.js';import{arranca}from'./arranque.js';arranca('Olá! Tenho um problema no carro e queria a vossa opinião.');
+const car=$('.car'),b=$('.baixo'),m=$('#m'),h1=$('h1');correr($('#lift'),(p,v,t)=>{const k=passo(.06,.72,p),H=innerHeight,s=H-car.offsetHeight*.92-H*.02,y=30-(Math.max(H*.28,s*.94)+30)*k;car.style.transform=`translateY(${y+Math.min(2,Math.abs(v))*Math.sin(t*60)*1.4}px)`;m.textContent=(k*1.85).toFixed(2).replace('.',',');const o=passo(.6,.8,p);b.style.opacity=o;h1.style.transform=`translateY(${-k*8}%)`});

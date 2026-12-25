@@ -1,0 +1,15 @@
+body{font-family:var(--f);background:var(--bg);color:var(--fg)}
+:focus-visible{outline:3px solid var(--foco,var(--ac));outline-offset:3px}
+h1,h2,h3{font-family:var(--fh,var(--f));font-weight:var(--ph,800);line-height:var(--lh,.95);letter-spacing:var(--ls,-.02em)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--ac);color:var(--sac,#fff);border:0;border-radius:var(--r,0);font-weight:700;text-decoration:none}
+.bt:hover{background:var(--fg);color:var(--bg)}
+header{position:sticky;top:0;z-index:20;height:0}header .bt{position:absolute;right:var(--lado);top:18px;box-shadow:0 0 0 2px #fff}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden}canvas{display:block}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+#marcar{display:grid;gap:26px;align-content:start}.fichas legend,.par label{font-weight:650}.fichas span{border-radius:var(--r,0)}.fichas input:checked+span{background:var(--ac);color:var(--sac,#fff);box-shadow:none;font-weight:700}
+.par{display:flex;flex-wrap:wrap;gap:16px}.par label{display:grid;gap:8px;flex:1 1 180px}.par select,.par input{min-height:52px;padding:8px 14px;border:2px solid currentColor;background:#fff;color:#000;border-radius:var(--r,0);width:100%;min-width:0}
+.previa{background:#dcf8c6;color:#000;padding:14px 18px;border-radius:16px 16px 3px 16px;max-width:34em;justify-self:start}#marcar .bt{justify-self:start}.mini{font-size:16px;margin-top:-14px}
+.onde{display:grid;grid-template-columns:1fr 1.2fr}.info{padding:clamp(56px,7vw,120px) var(--lado)}.onde h2,#marcar h2{font-size:clamp(42px,5.4vw,92px)}.onde address{font-size:23px;line-height:1.35;margin:24px 0 10px}.onde address small{font-size:17px}.lig{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:24px;font-weight:650}.lig a{padding:6px 0}#hor{margin-bottom:22px}#hor td{border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.hoje{font-weight:800;color:var(--hoje,inherit)}.onde iframe{height:100%;min-height:480px}
+@media(max-width:800px){.onde{grid-template-columns:1fr}.onde iframe{min-height:400px}}
+
+@media(max-width:800px){header{position:relative}}

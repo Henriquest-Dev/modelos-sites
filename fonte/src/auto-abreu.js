@@ -1,0 +1,6 @@
+import{$,correr,passo,calmo}from'./comum.js';import{arranca}from'./arranque.js';arranca('Olá! Queria um orçamento para o carro.');
+// o carro do logótipo vem estrada fora na nossa direcção
+const c=$('#c'),x=c.getContext('2d'),lg=$('.lg');let W,H,Q;const m=()=>{Q=Math.min(devicePixelRatio,1.75);W=innerWidth;H=c.clientHeight;c.width=W*Q;c.height=H*Q};m();addEventListener('resize',m);let d=0;
+const y0=$('.lg svg');
+correr($('#est'),(p,v,t,dt)=>{d+=dt*(calmo?0:.3)+Math.max(0,v)*dt*6;const k=passo(.35,1,p),h=H*.72*(1-k)-2;x.setTransform(Q,0,0,Q,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#17539d';x.fillRect(0,h,W,H);const G=Math.max(H*.28,H-h)*1.05,y=z=>h+G/z,w=z=>W*.6/z;x.fillStyle='#fff';for(let i=0;i<14;i++){const z=1+((i*.9-d*3)%12.6+12.6)%12.6,z2=z+.42;if(W<800&&y(z)>H-130)continue;x.beginPath();x.moveTo(W/2-w(z2)*.02,y(z2));x.lineTo(W/2+w(z2)*.02,y(z2));x.lineTo(W/2+w(z)*.02,y(z));x.lineTo(W/2-w(z)*.02,y(z));x.fill()}
+const e=1-passo(0,.4,p)*.12;lg.style.transform=`translateY(${-(H*.72*k)+(calmo?0:Math.sin(t*15)*Math.min(4,Math.abs(v)*16)+Math.sin(t*3)*1.2)}px) scale(${e})`});
