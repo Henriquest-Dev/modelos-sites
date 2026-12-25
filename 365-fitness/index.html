@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>365 Fitness, ginásio em Maputo</title>
+<style>
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{--am:#FFD400;--lado:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font:400 18px/1.5 Saira,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.aviso{position:relative;z-index:6;background:#fff;color:#000;font-size:15px;line-height:1.35;padding:8px var(--lado)}
+header{position:sticky;top:0;z-index:5;height:0}
+header div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--lado)}
+.marca{font-weight:850;font-stretch:62%;font-size:32px;line-height:1;text-decoration:none;letter-spacing:-.01em}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:var(--am);color:#000;border:0;border-radius:4px;font-weight:700;text-decoration:none}
+.bt:hover{background:#fff}
+header.claro .marca{color:#000}header.claro .bt{background:#000;color:#fff}
+header .marca,header .bt{transition:color .2s,background .2s}
+.bt.leve{background:rgba(0,0,0,.55);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.bt.leve:hover{background:#fff;color:#000}
+#pista{height:1150vh;position:relative}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(24px,5vh,60px);z-index:2;max-width:760px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.cena.on{opacity:1;visibility:visible}
+h1,h2,.hora{font-weight:850;font-stretch:56%;letter-spacing:-.015em;line-height:.88;text-wrap:balance}
+h1{font-size:clamp(64px,min(12vw,21svh),200px);max-width:4.6em}
+.capa{max-width:none;display:flex;flex-direction:column;gap:clamp(12px,2.4svh,26px)}
+.capa div{max-width:25em}
+.capa p{font-size:clamp(18px,1.4vw,22px);margin-bottom:18px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}.capa{text-shadow:0 0 28px rgba(0,0,0,.7)}.capa .bt{text-shadow:none}
+.cena .hora{margin:0;max-width:none;font-size:clamp(76px,min(15vw,26svh),240px);font-variant-numeric:tabular-nums;color:var(--am)}
+.cena h2{font-size:clamp(34px,4.6vw,76px);margin-top:.12em}
+.cena p{font-size:clamp(17px,1.35vw,21px);max-width:32em;margin-top:10px}
+.fim h2{font-size:clamp(46px,min(8vw,15svh),132px);max-width:9em}
+.fim .acoes{margin-top:22px}
+.palco::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(rgba(0,0,0,.8),transparent);z-index:1;pointer-events:none}
+.palco::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:1;pointer-events:none}
+.salas{background:var(--am);color:#000;padding:clamp(64px,9vw,140px) 0 clamp(56px,7vw,110px)}
+.salas .topo{padding:0 var(--lado);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.salas h2,.vir h2{font-size:clamp(54px,8.6vw,150px)}
+.salas .topo p{max-width:24em;font-size:19px}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--lado);padding:clamp(28px,4vw,56px) var(--lado) 18px;scrollbar-color:#000 transparent;cursor:grab}
+.tira.puxa{cursor:grabbing;scroll-snap-type:none}
+.tira:focus-visible{outline-color:#000;outline-offset:-4px}
+.tira figure{flex:0 0 auto;width:min(82vw,980px);scroll-snap-align:start}
+.tira img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#1a1a1a;user-select:none;-webkit-user-drag:none}
+.tira figcaption{font-weight:650;font-size:20px;margin-top:10px}
+.vir{padding:clamp(64px,9vw,140px) var(--lado)}
+.vir .grade{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);margin-top:clamp(28px,4vw,60px)}
+.vir iframe{width:100%;height:100%;min-height:440px;border:0;display:block;background:#1a1a1a}
+.vir address{font-style:normal;font-size:clamp(21px,1.9vw,28px);line-height:1.35}
+.vir .acoes{margin:22px 0 34px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:19px}
+td{padding:11px 0;border-top:1px solid #3d3d3d}td:last-child{text-align:right}
+tr.hoje td{color:var(--am);font-weight:700}
+.nota{margin-top:30px;font-size:19px}
+footer{padding:0 var(--lado) 40px;color:#c9c9c9;font-size:16px}
+@media(max-width:800px){.vir .grade{grid-template-columns:1fr}.vir iframe{min-height:360px}h1{font-size:clamp(60px,min(21vw,15svh),120px)}.cena .hora{margin:0;max-width:none;font-size:clamp(84px,27vw,150px)}header .bt{padding:8px 16px}.capa{gap:16px}#pista{height:900vh}}
+@media(prefers-reduced-motion:reduce){.cena{transition:none}}
+.sem3d #pista{height:auto}.sem3d canvas{display:none}.sem3d .palco{position:relative;background:#000 center/cover}
+</style>
+</head>
+<body>
+<p class="aviso">Proposta de site para a 365 Fitness. Ainda não é o site oficial. Fotografias do perfil do ginásio no Google.</p>
+<header><div><a class="marca" href="#pista">365 Fitness</a><a class="bt zap" target="_blank" rel="noopener">WhatsApp</a></div></header>
+<main>
+<section id="pista" aria-label="Um dia na 365 Fitness">
+  <div class="palco">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="cena capa on" data-de="0" data-ate="6.1">
+      <h1>Abre às cinco da manhã</h1>
+      <div><p>Musculação, relva de sprint, ciclismo e cardio no centro de Maputo. Desça a pista e passe um dia inteiro cá dentro.</p>
+      <div class="acoes"><a class="bt zap" target="_blank" rel="noopener">Pedir preços por WhatsApp</a><button class="bt leve" id="agora" type="button"></button></div></div>
+    </div>
+    <div class="cena" id="dia" data-de="6.1" data-ate="20.35"><p class="hora" id="hora" aria-hidden="true">07:00</p><h2 id="sala"></h2><p id="texto"></p></div>
+    <div class="cena fim" data-de="20.35" data-ate="99"><h2>Às nove da noite apagam-se as luzes</h2><p>É assim de segunda a sexta. Venha ver a sala antes disso.</p><div class="acoes"><a class="bt zap" target="_blank" rel="noopener">Marcar uma visita</a></div></div>
+  </div>
+</section>
+<section class="salas" aria-labelledby="t1">
+  <div class="topo"><h2 id="t1">A sala toda</h2><p>Um visitante escreveu no Google que há aqui máquinas que nunca tinha visto, nem na Europa.</p></div>
+  <div class="tira" id="tira" tabindex="0" role="region" aria-label="Fotografias do ginásio"></div>
+</section>
+<section class="vir" id="vir" aria-labelledby="t2">
+  <h2 id="t2">Venha treinar</h2>
+  <div class="grade">
+    <iframe title="Mapa da 365 Fitness" loading="lazy" src="https://maps.google.com/maps?cid=10218170727313804385&hl=pt-PT&z=16&output=embed"></iframe>
+    <div>
+      <address>Av. Belmiro Obadias Muianga 120<br>Bairro Central C, Maputo</address>
+      <div class="acoes"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-25.9778918,32.5763599">Como chegar</a><a class="bt leve" href="tel:+258870365365">87 036 5365</a></div>
+      <table id="hor"><caption hidden>Horário</caption><tbody></tbody></table>
+      <p class="nota">4,8 em 5 no Google, com 151 críticas. <a target="_blank" rel="noopener" href="https://www.google.com/maps?cid=10218170727313804385">Ler as críticas</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>365 Fitness, Maputo</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
