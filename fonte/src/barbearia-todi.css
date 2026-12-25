@@ -1,0 +1,29 @@
+:root{--v:#c8202f;--a:#1f4fa3}
+body{font-family:anybody,system-ui,sans-serif;font-stretch:100%;background:#fff;color:#000}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+h1,h2{font-weight:800;font-stretch:88%;line-height:.98;letter-spacing:-.03em}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;background:#000;color:#fff;border:0;border-radius:99px;font-weight:650;text-decoration:none}
+.bt:hover{background:var(--a)}.bt.claro{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}.bt.claro:hover{background:#000;color:#fff}
+header{position:sticky;top:0;z-index:20;height:0}header a{position:absolute;top:18px}.logo{position:absolute;z-index:4;left:var(--lado);background:#fff;border-radius:50%;padding:10px;width:112px;height:112px;display:grid;place-items:center;top:14px}.logo svg{width:92px}header .bt{right:var(--lado)}
+#poste{height:420vh}.palco{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.capa{position:absolute;left:var(--lado);bottom:clamp(28px,8svh,90px);width:min(56vw,900px);z-index:2}
+h1{font-size:clamp(44px,min(7.2vw,14svh),128px)}.capa p{font-size:clamp(18px,1.4vw,22px);margin:22px 0}.capa b{font-weight:700}.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.equipa{--m:0;position:absolute;inset:0;z-index:3;visibility:hidden;-webkit-mask:repeating-linear-gradient(-55deg,#000 0 calc(var(--m)*22vmax),#0000 calc(var(--m)*22vmax) 22vmax);mask:repeating-linear-gradient(-55deg,#000 0 calc(var(--m)*22vmax),#0000 calc(var(--m)*22vmax) 22vmax)}
+.equipa img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.equipa::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#0000,#000c)}
+.equipa h2{position:absolute;z-index:1;left:var(--lado);bottom:clamp(28px,7svh,80px);color:#fff;font-size:clamp(40px,6.4vw,112px);max-width:9em}
+.trabalho{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,26px);padding:clamp(80px,11vw,180px) var(--lado)}
+.trabalho img{width:100%;height:100%;object-fit:cover}
+.intro{grid-column:1/8;align-self:end;padding-bottom:3vw}.intro h2,.marca h2,.onde h2{font-size:clamp(42px,6vw,104px)}.intro p{margin-top:20px;font-size:20px}
+.g1{grid-column:8/13;aspect-ratio:1}.g2{grid-column:1/5;aspect-ratio:2/3}.g3{grid-column:5/13;aspect-ratio:3/2;align-self:end}.g4{grid-column:3/7;aspect-ratio:4/5}.g5{grid-column:7/11;aspect-ratio:4/5;margin-top:12vw}.g6{grid-column:1/13;aspect-ratio:21/9}
+.marca{display:grid;grid-template-columns:minmax(60px,22vw) 1fr;background:#f1f3f6}
+.faixa{background:repeating-linear-gradient(-55deg,#fff 0 44px,var(--v) 44px 88px,#fff 88px 132px,var(--a) 132px 176px);background-size:100% 306.84px;animation:sobe 5s linear infinite}@keyframes sobe{to{background-position:0 -306.84px}}
+form{padding:clamp(56px,8vw,130px) var(--lado);max-width:1000px;display:grid;gap:28px}
+.fichas legend,.cx{font-weight:650}.fichas span{border-radius:99px;font-weight:500}.fichas input:checked+span{background:#000;color:#fff}
+.cx{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.cx select,.cx input{min-height:50px;padding:8px 16px;border:2px solid #000;border-radius:14px;background:#fff;min-width:min(260px,100%)}
+.previa{min-height:3em}.previa span{display:inline-block;background:#d8f5cf;padding:14px 18px;border-radius:18px 18px 4px 18px;max-width:34em}form .bt{justify-self:start}.mini{font-size:16px;margin-top:-14px}
+.onde{display:grid;grid-template-columns:1fr 1.3fr}.onde>div{padding:clamp(56px,8vw,120px) var(--lado)}.onde address{font-size:22px;margin:24px 0 10px}.onde iframe{min-height:480px;height:100%}#hor{margin-top:26px}.hoje{font-weight:750;color:var(--v)}
+@media(max-width:800px){.capa{width:auto;right:var(--lado)}h1{font-size:clamp(40px,12.4vw,64px)}.logo{width:88px;height:88px}.logo svg{width:74px}.trabalho{grid-template-columns:repeat(6,1fr)}.trabalho>*{grid-column:1/7!important}.g2{grid-column:1/5!important}.g4{grid-column:1/4!important}.g5{grid-column:4/7!important}.g6{aspect-ratio:4/3!important}.marca{grid-template-columns:34px 1fr}.onde{grid-template-columns:1fr}.capa::before{content:"";position:absolute;inset:-60px calc(var(--lado)*-1) -100px;background:linear-gradient(#fff0,#fff 90px);z-index:-1}}
+@media(prefers-reduced-motion:reduce){.faixa{animation:none}}
+.sem3d #poste{height:auto}.sem3d canvas{display:none}.sem3d .palco{height:auto}.sem3d .capa,.sem3d .equipa{position:relative;inset:auto;visibility:visible;-webkit-mask:none;mask:none}.sem3d .capa{padding:180px var(--lado) 60px;left:0}

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js';
+import logo from './logos/f365.svg';
 const G='https://lh3.googleusercontent.com/gps-cs-s/';
 const F=[
  ['ALf8eb4gxviLuymDOvR-z_Pkh_UtFIhPfIWVfZXFqL2qQIb9DLc2CEeOMxEVW157nqg8G_UcT4T_ZTU1LeYlnvwSsEcBr1ZuJRQWn6vsMw8MUAbBbJCING8FvwWsMn3zzMwChZVoOv2aPg','A pista','O chão preto e a linha amarela que atravessa o ginásio.'],
@@ -73,6 +74,9 @@ async function cena(){
  // kettlebells ao longo da linha
  {const kb=new T.Group(),co=new T.Mesh(new T.SphereGeometry(.27,32,24),bor);co.scale.y=.92;co.position.y=.25;const as=new T.Mesh(new T.TorusGeometry(.17,.042,14,40),bor);as.position.y=.55;as.scale.y=1.05;const an=new T.Mesh(new T.CylinderGeometry(.205,.205,.07,40),amb);an.position.y=.43;kb.add(co,as,an);
   [[6.1,-2.9],[8.4,2.9],[8.55,3.5],[10.9,-2.9],[13.2,2.9],[15.6,-2.9],[15.72,-3.5],[18,2.9],[20.3,-2.9]].forEach(([h,x],i)=>{const k=kb.clone();k.position.set(x,0,Z(h));k.rotation.y=i;s.add(k)})}
+ // letreiro com o logótipo sobre a pista
+ let letreiro;
+ {const vb=logo.match(/viewBox="0 0 (\d+) (\d+)"/),im=new Image();im.onload=()=>{const k=document.createElement('canvas');k.width=1400;k.height=1400*vb[2]/vb[1];k.getContext('2d').drawImage(im,0,0,k.width,k.height);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const l=mob?3.4:5.4,m=new T.Mesh(new T.PlaneGeometry(l,l*vb[2]/vb[1]),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,fog:false,depthWrite:false}));m.position.set(mob?0:1.2,mob?3.5:3.05,Z(5)-9);s.add(m);letreiro=m};im.src='data:image/svg+xml,'+encodeURIComponent(logo.replace(/currentColor/g,'#F5D90F').replace('<svg ',`<svg width="${vb[1]}" height="${vb[2]}" `))}
  let alvo=5,h=5,mx=0,my=0,vis=true,t0=performance.now(),qual=Math.min(devicePixelRatio,mob?1.5:1.75);
  const tam=()=>{const p=$('c').parentElement;r.setPixelRatio(qual);r.setSize(p.clientWidth,p.clientHeight,false);cam.aspect=p.clientWidth/p.clientHeight;cam.fov=cam.aspect<.8?66:50;cam.updateProjectionMatrix()};tam();addEventListener('resize',tam);
  if(!mob)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -94,6 +98,7 @@ async function cena(){
   const des=lim((h-20.45)/1.0,0,1);
   tubos.forEach(({m,h:b},i)=>{let v=calmo?1:lim((t-t0-250-i*45)/70,0,1);if(v>0&&v<1)v=Math.random();const ap=lim(des*1.25-(i/tubos.length)*.25,0,1)>.5+((i*37)%10)/40;m.color.setScalar(ap?.015:v*1.0+.01)});
   const br=1-des*.86;foco.intensity=1.6*br*k;s.environmentIntensity=(.95*br)*k;am.color.setRGB(1*br,.63*br,0);quadros.forEach(q=>q.material.map&&q.material.color.setScalar(br));
+  if(letreiro)letreiro.material.opacity=k*(1-lim((h-5.55)/.55,0,1));
   r.render(s,cam)}
  requestAnimationFrame(quadro)}
 const semWebgl=()=>{document.documentElement.classList.add('sem3d');document.querySelector('.palco').style.backgroundImage='linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.75)),url('+F[0].u+'=w1600)'};
