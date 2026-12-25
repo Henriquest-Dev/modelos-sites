@@ -21,6 +21,8 @@ def img(m):
     s=f'src="{u}=w1200" srcset="{u}=w500 500w, {u}=w900 900w, {u}=w1600 1600w, {u}=w2400 2400w" referrerpolicy="no-referrer"'
     if 'sizes=' not in a:s+=' sizes="(max-width:800px) 100vw, 60vw"'
     if 'loading=' not in a:s+=' loading="lazy"'
+    if '100vw"' not in a:s=s.replace(f', {u}=w2400 2400w','')
+    s+=' decoding="async"'
     return re.sub(r'\bf="[^"]+"',s,a)
 def onde(d,t):
     tb='<table id="hor"><caption class="sr">Horário</caption></table>' if d['h'] else '<p>O horário não está no Google. Confirme por WhatsApp antes de vir.</p>'
