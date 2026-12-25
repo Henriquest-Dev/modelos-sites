@@ -1,0 +1,2 @@
+.sg{mask:repeating-linear-gradient(0deg,#000 0 calc(var(--p)*38px),#0000 calc(var(--p)*38px) 38px)}
+.rl .casa{position:relative}.rl .casa img{filter:none;transition:none}.relo{position:sticky;top:calc(100svh - clamp(120px,15vw,240px));width:clamp(96px,12vw,190px);grid-column:1/-1;justify-self:end;z-index:5;margin-top:calc(-1*clamp(96px,12vw,190px));overflow:visible}.relo circle{fill:#fff;stroke:#111;stroke-width:12}.relo line,.relo path{stroke:#111;stroke-width:5;stroke-linecap:round}.relo .h path{stroke-width:10}.relo .m path{stroke:#2d9a1f;stroke-width:7}

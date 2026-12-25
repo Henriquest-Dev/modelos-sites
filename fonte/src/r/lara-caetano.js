@@ -1,0 +1,3 @@
+import{$,$$,gsap,fixa,mob,vh}from'../rolar.js';
+// leque de amostras: cada trabalho roda até ficar de frente
+export default{titulo:'foco',casa(){const s=$('.mos'),I=$$('img',s),n=I.length;s.classList.add('leque');const o={a:0,p:0};const mv=()=>I.forEach((m,i)=>{const d=i-o.p*(n-1),ab=o.a;m.style.transform=`translate(-50%,-50%) rotate(${(d*(mob?17:15)*ab).toFixed(2)}deg) scale(${(1-Math.min(.34,Math.abs(d)*.13)*ab).toFixed(3)})`;m.style.zIndex=100-Math.round(Math.abs(d)*10);m.style.filter=`brightness(${(1-Math.min(.6,Math.abs(d)*.24)).toFixed(2)})`});mv();fixa(s,mob?2.8:3.6,tl=>tl.to(o,{a:1,duration:.22,ease:'power2.out',onUpdate:mv}).to(o,{p:1,duration:1,onUpdate:mv}).to({},{duration:.1}))}};

@@ -7,3 +7,4 @@
 @media(max-width:800px){.monta{grid-template-columns:1fr}.dir{position:static;min-height:0}.fotos{grid-template-columns:1fr 1fr}.fotos img:last-child{grid-column:1/3}}
 
 #op label b{white-space:nowrap}
+.dela{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}

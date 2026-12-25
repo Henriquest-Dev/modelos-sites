@@ -1,0 +1,5 @@
+import{$,$$,gsap,ST,anda,cria,mob}from'../rolar.js';
+// o dia passa: o relógio anda, as persianas abrem e a parede escurece até à noite
+export default{titulo:'sobe',casa(){const s=$('.casa');const r=cria('<svg class="relo" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/>'+Array.from({length:12},(_,i)=>`<line x1="100" y1="16" x2="100" y2="${i%3?24:32}" transform="rotate(${i*30} 100 100)"/>`).join('')+'<g class="h"><path d="M100 108V54"/></g><g class="m"><path d="M100 112V32"/></g></svg>',s);
+const h=$('.h',r),m=$('.m',r);gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:s,start:'top 60%',end:'bottom 60%',scrub:.5}}).fromTo(h,{rotation:210,svgOrigin:'100 100'},{rotation:210+450},0).fromTo(m,{rotation:0,svgOrigin:'100 100'},{rotation:360*15},0).fromTo(s,{backgroundColor:'#ffffff',color:'#0d2a14'},{backgroundColor:'#f7e3b8',color:'#0d2a14',duration:.3},0).to(s,{backgroundColor:'#12301c',color:'#ffffff',duration:.25},.32);
+if(!mob){anda('.casa .a',[{y:70},{y:-70}],{g:'.casa .a'});anda('.casa .b',[{y:150},{y:-90}],{g:'.casa .b'});anda('.casa .c',[{y:40},{y:-40}],{g:'.casa .c'})}}};

@@ -1,0 +1,4 @@
+import{$,$$,gsap,anda,fixa,cria,vh,mob}from'../rolar.js';
+// os trabalhos sobem em hélice à volta de um poste, como as riscas
+export default{titulo:'estica',casa(){const sec=$('.trabalho'),I=$$('img',sec),n=I.length;sec.classList.add('helice');cria('<div class="poste2" aria-hidden="true"></div>',sec);const o={p:0},R=mob?150:Math.min(430,innerWidth*.25),dy=mob?150:210;const mv=()=>I.forEach((m,i)=>{const a=(i-o.p*(n-1))*62,c=Math.cos(a*Math.PI/180);m.style.transform=`translate(-50%,-50%) translateY(${(i-o.p*(n-1))*dy}px) rotateY(${a}deg) translateZ(${R}px) rotateZ(${-5*(1-c)}deg)`;m.style.filter=`brightness(${.25+.75*Math.max(0,c)})`;m.style.zIndex=Math.round(c*100)+100;m.style.visibility=c<-.35?'hidden':'visible'});mv();
+fixa(sec,mob?2.6:3.4,tl=>{tl.to(o,{p:1,duration:1,onUpdate:mv}).fromTo('.poste2',{backgroundPositionY:'0px'},{backgroundPositionY:'-1534.2px',duration:1},0)},{onRefresh:mv});}};

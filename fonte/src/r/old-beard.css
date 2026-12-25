@@ -1,0 +1,3 @@
+.sg{mask:linear-gradient(#000 0 0);opacity:calc(var(--p)*3)}
+.rl .casa{height:100svh;overflow:hidden;background:#1a0f09 radial-gradient(circle at 50% 40%,#5a3118,#1a0f09 72%)}.moldura0{position:absolute;inset:0;overflow:hidden;border:0 solid #120904;outline:3px solid #b9873f;outline-offset:-3px;box-shadow:0 0 0 3px #b9873f,0 60px 120px #000}.rl .casa .moldura0 img{width:100%;height:100%;object-position:50% 42%}.rl .txt{position:absolute;right:0;bottom:0;margin:0;width:min(700px,100%)}
+@media(max-width:800px){.rl .txt{padding:26px var(--lado)}.rl .txt p{font-size:18px;margin-top:12px}}

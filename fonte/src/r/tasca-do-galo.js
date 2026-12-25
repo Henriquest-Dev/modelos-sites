@@ -1,0 +1,3 @@
+import{$,$$,gsap,anda,fixa,mob,vw,vh}from'../rolar.js';
+// as fotografias chegam empilhadas como a sande e abrem-se na mesa
+export default{titulo:'cai',casa(){const s=$('.fotos'),I=$$('img',s);s.classList.add('pilha0');fixa(s,mob?1.8:2.2,tl=>{const d=mob?[[0,-29],[0,0],[0,29]]:[[-31,0],[0,0],[31,0]];I.forEach((m,i)=>{if(!i){gsap.set(m,{y:()=>vh(10),rotationX:62,rotationZ:-28,scale:.82});return}tl.fromTo(m,{x:0,y:()=>-vh(130),rotationX:62,rotationZ:-28+i*5,scale:.82},{y:()=>vh(10-i*11),duration:.32,ease:'bounce.out'},(i-1)*.24)});I.forEach((m,i)=>tl.to(m,{x:()=>vw(d[i][0]),y:()=>vh(d[i][1]),rotationX:0,rotationZ:[-2,1.5,-1][i],scale:mob?.86:1,duration:.55,ease:'power2.inOut'},.66+i*.05));tl.to({},{duration:.25})})}};

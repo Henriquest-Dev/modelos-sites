@@ -1,0 +1,5 @@
+import{$,$$,gsap,anda,fixa,cria,mob,vw}from'../rolar.js';
+// o rolo pinta o "depois" por cima do "antes"; os jipes entram pela direita
+export default{titulo:'corre',casa(){fixa('.ad',2,(tl,s)=>{const f=$$('figure',s);s.classList.add('pinta');const r=cria('<div class="rolo0" aria-hidden="true"></div>',$('.sl',s));const o={p:0},N=4,mv=()=>{const q=o.p*N,k=Math.min(N-1,Math.floor(q)),x=Math.min(1,q-k);f[1].style.setProperty('--q',o.p);for(let i=0;i<N;i++)f[1].style.setProperty('--l'+i,Math.max(0,Math.min(1,q-i))*102+'%');r.style.top=k/N*100+'%';r.style.left=(k%2?1-x:x)*100+'%';r.style.opacity=o.p>.995||o.p<.004?0:1};mv();tl.to(o,{p:1,duration:1,onUpdate:mv}).to({},{duration:.2})});
+fixa('.eq',1.3,(tl,s)=>tl.fromTo('.eq img',{scale:2.1,yPercent:12},{scale:1,yPercent:0,duration:1}).fromTo('.eq h2',{x:()=>-vw(60)},{x:0,duration:.5},.5).to({},{duration:.2}));
+$$('.pt img').forEach((m,i)=>{gsap.fromTo(m,{x:()=>vw(110),skewX:-12},{x:0,skewX:0,ease:'power2.out',scrollTrigger:{trigger:'.pt',start:`top ${96-i*12}%`,end:`top ${36-i*10}%`,scrub:.7}});m.dataset.p=1})}};

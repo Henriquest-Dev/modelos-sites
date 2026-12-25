@@ -1,0 +1,4 @@
+import{$,$$,gsap,anda,fixa,cria,mob,vw}from'../rolar.js';
+// três madeixas cruzam-se até fazer a trança
+export default{titulo:'foco',casa(){anda('.cor .a',[{y:60},{y:-60}],{g:'.cor'});if(!mob)anda('.cor .b',[{y:180},{y:-120}],{g:'.cor .b'});
+fixa('.tra',2.2,(tl,s)=>{const m=$('img',s),K=[0,1,2].map(i=>cria(`<div class="mad" aria-hidden="true" style="left:${i*33.334}%"><img referrerpolicy="no-referrer" alt="" src="${m.src}" style="left:${-i*99.2}%"></div>`,s));m.style.opacity=0;const o={p:0};const mv=()=>{const q=1-o.p;K.forEach((k,i)=>{const f=o.p*Math.PI*3+i*2.094,x=Math.sin(f)*33.334*3*.34*q*2.2,z=Math.cos(f);k.style.transform=`translateX(${x*(3/3)}%) rotate(${Math.cos(f)*9*q}deg) scale(${1+q*.12+z*.06*q})`;k.style.zIndex=Math.round(z*10)+20;k.style.filter=`brightness(${1-(1-z)*.28*q})`})};mv();tl.to(o,{p:1,duration:1,onUpdate:mv}).fromTo('.tra h2',{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.3},.8).to({},{duration:.2})})}};

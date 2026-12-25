@@ -2,6 +2,8 @@ import re,os,json,subprocess,shutil
 from paginas import T,C,D0
 from dados import D
 DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado']
+def rcss(R,n):rd=lambda x:open(f'{R}/src/r/{x}.css').read();return '\n'+rd('comum')+rd(n)
+def rolar(R,n,NM):subprocess.run([NM+'/.bin/esbuild',R+'/src/rolar.js','--bundle','--minify','--format=esm','--target=es2020','--log-level=warning',f'--alias:casa-do-site={R}/src/r/{n}.js',f'--outfile={R}/../{n}/rolar.js'],check=True,env={**os.environ,'NODE_PATH':NM})
 def raiz(n):
     t=T[n];return f"\n:root{{--nb:{t['nb']};--nf:{t['nf']};--ac0:{t['ac']};--sac0:{t['sac']};--b20:{t['b2']};--f20:{t['f2']};--f0:{t['f']};--fh0:{t['fh']};--ph0:{t['ph']}}}\n"
 def cssnav(R):s=open(R+'/src/paginas.css').read();return s[:s.index('/* páginas interiores */')]
@@ -35,7 +37,7 @@ def home365(R):
     h=open(src).read();F=json.load(open(R+'/fotos.json'))
     h=re.sub(r'(<header><div>.*?</a>)<a class="bt zap".*?</a>',r'\1',h,count=1,flags=re.S);h=h.replace('<main',nav(n,'','')+'<main',1)
     g=re.sub(r'f="f365\.(\d)"',lambda m:f'referrerpolicy="no-referrer" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/{F["f365"][int(m[1])]}=w700"',guia(n))
-    h=h.replace('<section class="vir"',g+'<section class="vir"',1);h=re.sub(r'<footer>.*?</footer>',rodape(n,'')+navjs(),h,flags=re.S).replace('</style>',raiz(n)+cssnav(R)+'.rodape a{color:inherit}</style>',1);open(o,'w').write(h)
+    h=h.replace('<section class="vir"',g+'<section class="vir"',1);h=re.sub(r'<footer>.*?</footer>',rodape(n,'')+navjs(),h,flags=re.S).replace('</body>','<script type="module" src="rolar.js"></script></body>',1).replace('</style>',raiz(n)+cssnav(R)+'.rodape a{color:inherit}'+rcss(R,n)+'</style>',1);open(o,'w').write(h)
 def hm(x):return f'{int(x)}h'+(f'{round(x%1*60):02d}' if x%1 else '')
 def fecha(d):
     if not d['h']:return None
@@ -68,7 +70,7 @@ def paginas(R,n,d,L,F,img,onde,form,cabeca,NM):
         f=x.split(':')[0];w={'anybody':'50% 150%','archivo':'62% 125%','nunito-sans':'75% 125%','Saira':'50% 125%'}.get(f,'75% 100%');ar='saira' if f=='Saira' else f
         ff+=f'@font-face{{font-family:"{f}";src:url(../{ar}.woff2) format("woff2");font-weight:100 900;font-stretch:{w};font-display:swap}}\n'
     rd=lambda x:open(f'{R}/src/{x}.css').read()
-    css=ff+rd('comum')+rd('novos')+f":root{{--f:{t['f']};--fh:{t['fh']};--ph:{t['ph']};--bg:{t['bg']};--fg:{t['fg']};--b2:{t['b2']};--f2:{t['f2']};--ac:{t['ac']};--sac:{t['sac']};--r:{t['r']};--ls:{t['ls']};--lh:{t['lh']};--forma:{t['forma']};--raio:{t['raio']};--hoje:inherit}}"+raiz(n)+rd('paginas')+t['x']
+    css=ff+rd('comum')+rd('novos')+f":root{{--f:{t['f']};--fh:{t['fh']};--ph:{t['ph']};--bg:{t['bg']};--fg:{t['fg']};--b2:{t['b2']};--f2:{t['f2']};--ac:{t['ac']};--sac:{t['sac']};--r:{t['r']};--ls:{t['ls']};--lh:{t['lh']};--forma:{t['forma']};--raio:{t['raio']};--hoje:inherit}}"+raiz(n)+rd('paginas')+t['x']+rcss(R,n)
     restaurante='ementa' in c;verbo='reservo mesa' if restaurante else 'peço quarto' if n=='green-stay-house' else 'marco'
     chama=c['nav'][-1][1];fecho=f'<section class="fecho"><h2>{c["cont"][0]}</h2><a class="bt" href="{b}contactos/">{chama}</a></section>'
     P={}
@@ -89,7 +91,7 @@ def paginas(R,n,d,L,F,img,onde,form,cabeca,NM):
     P['contactos']=(s[0],topo(n,*s)+meio+onde(d,'Onde fica'))
     for p,(tit,h) in P.items():
         o=f'{R}/../{n}/{p}';os.makedirs(o,exist_ok=True)
-        h=cabeca(d,t['b2'],f'{tit} | {d["n"]}').replace('<body>','<body class="interior">')+nav(n,p,b)+'<main>'+h+'</main>'+rodape(n,b)+navjs()+'<script type="module" src="../pagina.js"></script></body></html>'
+        h=cabeca(d,t['b2'],f'{tit} | {d["n"]}').replace('<body>','<body class="interior">')+nav(n,p,b)+'<main>'+h+'</main>'+rodape(n,b)+navjs()+'<script type="module" src="../pagina.js"></script><script type="module" src="../rolar.js"></script></body></html>'
         h=re.sub(r'<img [^>]*\bf="[^>]*>',img,h).replace('{{css}}',css);open(o+'/index.html','w').write(h)
     js=R+'/src/pagina.js'
     if fo=='estadia':

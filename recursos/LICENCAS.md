@@ -2,3 +2,5 @@
 - `classico.glb`: Toy Car, Guido Odendahl e Eric Chadwick, CC0.
 - `t/`: texturas da Poly Haven, CC0.
 - `cadeira.glb`, `espelho.glb`, `candeeiro.glb`, `pao.glb`, `limao.glb`, `tabua.glb`, `pedras.glb`: modelos da Poly Haven, CC0 (simplificados).
+- `fotos/`: fotografias dos próprios negócios, ampliadas 2x a 4x com ESRGAN (UpscalerJS, MIT).
+- Movimento: GSAP com ScrollTrigger e SplitText (licença gratuita da GSAP) e Lenis (MIT).

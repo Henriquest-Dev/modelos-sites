@@ -1,0 +1,2 @@
+.sg{mask:radial-gradient(130% 130% at 50% 100%,#000 calc(var(--p)*112% - 14%),#0000 calc(var(--p)*112%));filter:sepia(calc(1 - var(--p))) brightness(calc(2.2 - var(--p)*1.2))}
+.rl #lista tr{animation:none}.rl #lista td{color:color-mix(in srgb,#d8430a calc(var(--q,0)*100%),currentColor);transform-origin:0 50%;transform:scale(calc(1 + var(--q,0)*.055))}.rl #lista td:last-child{transform-origin:100% 50%}

@@ -1,0 +1,4 @@
+import{$,$$,gsap,anda,fixa,velocidade,cria,mob}from'../rolar.js';
+// entra-se dentro do quadro; os retratos balançam no prego
+export default{titulo:'sobe',foto(m){if(m.closest('.rostos,.duo,.gal'))balanca(m)},casa(){const c=$('.casa'),w=cria('<div class="moldura0"></div>',c,true);w.append($('img',c));fixa('.casa',1.9,(tl,s)=>{const m=$('img',s);tl.fromTo('.moldura0',{scale:mob?.62:.34,rotation:-3},{scale:1,rotation:0,duration:1,ease:'power1.in'}).fromTo('.moldura0',{borderWidth:'34px'},{borderWidth:'0px',duration:.5},.5).fromTo(m,{scale:1.5},{scale:1.02,duration:1},0).fromTo('.txt',{yPercent:130},{yPercent:0,duration:.55,ease:'power2.out'},1.02).to({},{duration:.35})})}};
+function balanca(m){m.style.transformOrigin='50% -30px';let a=0,v=0;const k=.8+Math.random()*.5;velocidade(s=>{v+=(-a*.03+s*.012*k);v*=.95;a+=v;a=Math.max(-9,Math.min(9,a));m.style.rotate=a.toFixed(2)+'deg'})}
