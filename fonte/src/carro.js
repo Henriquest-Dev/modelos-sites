@@ -19,3 +19,5 @@ export function sombraChao(w=7,h=11,op=.85){const c=document.createElement('canv
 export const mix=(a,b,t)=>a+(b-a)*t;
 // percorre posições de câmara [t, x,y,z, ax,ay,az]
 export function trilho(K,p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1];let t=Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0])));t=t*t*(3-2*t);return a.slice(1).map((v,j)=>mix(v,b[j+1],t))}
+export async function modelo(n){const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(REC+n+'.glb');g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});return g.scene}
+export function frases($$,J){const F=$$('.fr');return p=>F.forEach((e,i)=>{const[a,b,c,d]=J[i],s=(x,y)=>{const v=Math.min(1,Math.max(0,(p-x)/(y-x)));return v*v*(3-2*v)};const v=(a<0?1:s(a,b))*(c>1?1:1-s(c,d));e.style.opacity=v;e.style.pointerEvents=v>.5?'auto':'none'})}
