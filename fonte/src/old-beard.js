@@ -21,8 +21,8 @@ try{
  const Mz=[0x9a6a2c,0x1d120b,0x5a3216,0xb08a45,0x2b1a10].map((c,i)=>new T.MeshStandardMaterial({color:c,metalness:i==0||i==3?.75:.05,roughness:.42}));
  const q=(i,X,Y,w,h,m,rz=0)=>{const g=new T.Group,e=.075*Math.max(w,h)**.6+.03;const pr=new T.Shape;pr.moveTo(-w/2-e,-h/2-e);pr.lineTo(w/2+e,-h/2-e);pr.lineTo(w/2+e,h/2+e);pr.lineTo(-w/2-e,h/2+e);const fu=new T.Path;fu.moveTo(-w/2,-h/2);fu.lineTo(-w/2,h/2);fu.lineTo(w/2,h/2);fu.lineTo(w/2,-h/2);pr.holes.push(fu);
   const mo=new T.Mesh(new T.ExtrudeGeometry(pr,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.035,bevelSegments:3}),Mz[m]);mo.castShadow=true;g.add(mo);
-  const mt=new T.MeshStandardMaterial({color:0x3a2a1c,roughness:.5});g.add(new T.Mesh(new T.PlaneGeometry(w,h),mt));g.children[1].position.z=.05;
-  ld.load(foto(F.old[i],h>2.4?1100:600),t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const a=t.image.width/t.image.height,b=w/h;if(a>b){t.repeat.x=b/a;t.offset.x=(1-b/a)/2}else{t.repeat.y=a/b;t.offset.y=(1-a/b)*.62}mt.map=t;mt.color.set(0xffffff);mt.emissiveMap=t;mt.emissive.set(0xffffff);mt.emissiveIntensity=.09;mt.needsUpdate=true},0,()=>0);
+  const mt=new T.MeshStandardMaterial({color:0x3a2a1c,roughness:1});g.add(new T.Mesh(new T.PlaneGeometry(w,h),mt));g.children[1].position.z=.05;
+  ld.load(foto(F.old[i],h>2.4?1100:600),t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const a=t.image.width/t.image.height,b=w/h;if(a>b){t.repeat.x=b/a;t.offset.x=(1-b/a)/2}else{t.repeat.y=a/b;t.offset.y=(1-a/b)*.62}mt.map=t;mt.color.set(0x9c9c9c);mt.emissiveMap=t;mt.emissive.set(0xffffff);mt.emissiveIntensity=.13;mt.needsUpdate=true},0,()=>0);
   g.position.set(X,Y,.02);g.rotation.z=rz;S.add(g)};
  // quadros: [foto,x,y,larg,alt,moldura,rot]
  [[2,9.2,.35,2.5,3.35,0],[1,6.5,1.35,1.3,1.75,1,.012],[14,6.55,-.75,1.2,1.5,2,-.015],[11,12.4,.55,2.35,3.1,4],[5,14.9,1.35,1.35,1.75,3,.01],[0,14.85,-.7,1.3,1.6,1],
