@@ -4,3 +4,4 @@
 - `cadeira.glb`, `espelho.glb`, `candeeiro.glb`, `pao.glb`, `limao.glb`, `tabua.glb`, `pedras.glb`: modelos da Poly Haven, CC0 (simplificados).
 - `fotos/`: fotografias dos próprios negócios, ampliadas 2x a 4x com ESRGAN (UpscalerJS, MIT).
 - Movimento: GSAP com ScrollTrigger e SplitText (licença gratuita da GSAP) e Lenis (MIT).
+- Letras: Fontsource (SIL Open Font License 1.1 / Apache 2.0). A lista por site está em `fonte/tipos.py`.

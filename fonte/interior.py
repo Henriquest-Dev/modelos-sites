@@ -1,3 +1,4 @@
+from tipos import tipo
 import re,os,json,subprocess,shutil
 from paginas import T,C,D0
 from dados import D
@@ -14,7 +15,7 @@ def navjs():
 def nav(n,p,b):
     c=C[n]['nav'];d=D.get(n) or D0[n];cur=lambda x:' aria-current="page"' if x==p else ''
     L=''.join(f'<a href="{b}{x}/"{cur(x)}>{y}</a>' for x,y in c[:-1]);x,y=c[-1]
-    return f'<div class="nv" role="navigation" aria-label="Páginas"><div><a class="casa0" href="{b or "./"}">{d["n"]}</a><div class="ls">{L}</div><a class="cta" href="{b}{x}/"{cur(x)}>{y}</a><button type="button" aria-expanded="false">Menu</button></div></div>'
+    return f'<div class="nv" role="navigation" aria-label="Páginas"><div><a class="casa0" href="{b or "./"}">{d["n"].replace(" Cabeleireiro","")}</a><div class="ls">{L}</div><a class="cta" href="{b}{x}/"{cur(x)}>{y}</a><button type="button" aria-expanded="false">Menu</button></div></div>'
 CRED={'hmgarage':'Carro 3D: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, de Eric Chadwick e DGG, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>, com cores e peças alteradas. '}
 def rodape(n,b):
     d=D.get(n) or D0[n];c=C[n]['nav']
@@ -37,7 +38,7 @@ def home365(R):
     h=open(src).read();F=json.load(open(R+'/fotos.json'))
     h=re.sub(r'(<header><div>.*?</a>)<a class="bt zap".*?</a>',r'\1',h,count=1,flags=re.S);h=h.replace('<main',nav(n,'','')+'<main',1)
     g=re.sub(r'f="f365\.(\d)"',lambda m:f'referrerpolicy="no-referrer" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/{F["f365"][int(m[1])]}=w700"',guia(n))
-    h=h.replace('<section class="vir"',g+'<section class="vir"',1);h=re.sub(r'<footer>.*?</footer>',rodape(n,'')+navjs(),h,flags=re.S).replace('</body>','<script type="module" src="rolar.js"></script></body>',1).replace('</style>',raiz(n)+cssnav(R)+'.rodape a{color:inherit}'+rcss(R,n)+'</style>',1);open(o,'w').write(h)
+    h=h.replace('<section class="vir"',g+'<section class="vir"',1);h=re.sub(r'<footer>.*?</footer>',rodape(n,'')+navjs(),h,flags=re.S).replace('</body>','<script type="module" src="rolar.js"></script></body>',1).replace('</style>',raiz(n)+cssnav(R)+'.rodape a{color:inherit}'+rcss(R,n)+tipo(n,f'{R}/../{n}','')+'</style>',1);open(o,'w').write(h)
 def hm(x):return f'{int(x)}h'+(f'{round(x%1*60):02d}' if x%1 else '')
 def fecha(d):
     if not d['h']:return None
@@ -66,11 +67,11 @@ def topo(n,t,p,f,alt='',curta=False):
     return f'<section class="cabp {c}"><div class="tx"><h1>{t}</h1><p>{p}</p></div><div class="fo"><img f="{f}" loading="eager" sizes="{s}" alt="{alt}"></div></section>'
 def paginas(R,n,d,L,F,img,onde,form,cabeca,NM):
     t=T[n];c=C[n];b='../';ff='';tel=n=='white-pearl-clinic'
-    for x in L[n] or ['Saira:x']:
+    for x in L[n] if n=='old-beard' else []:
         f=x.split(':')[0];w={'anybody':'50% 150%','archivo':'62% 125%','nunito-sans':'75% 125%','Saira':'50% 125%'}.get(f,'75% 100%');ar='saira' if f=='Saira' else f
         ff+=f'@font-face{{font-family:"{f}";src:url(../{ar}.woff2) format("woff2");font-weight:100 900;font-stretch:{w};font-display:swap}}\n'
     rd=lambda x:open(f'{R}/src/{x}.css').read()
-    css=ff+rd('comum')+rd('novos')+f":root{{--f:{t['f']};--fh:{t['fh']};--ph:{t['ph']};--bg:{t['bg']};--fg:{t['fg']};--b2:{t['b2']};--f2:{t['f2']};--ac:{t['ac']};--sac:{t['sac']};--r:{t['r']};--ls:{t['ls']};--lh:{t['lh']};--forma:{t['forma']};--raio:{t['raio']};--hoje:inherit}}"+raiz(n)+rd('paginas')+t['x']+rcss(R,n)
+    css=ff+rd('comum')+rd('novos')+f":root{{--f:{t['f']};--fh:{t['fh']};--ph:{t['ph']};--bg:{t['bg']};--fg:{t['fg']};--b2:{t['b2']};--f2:{t['f2']};--ac:{t['ac']};--sac:{t['sac']};--r:{t['r']};--ls:{t['ls']};--lh:{t['lh']};--forma:{t['forma']};--raio:{t['raio']};--hoje:inherit}}"+raiz(n)+rd('paginas')+t['x']+rcss(R,n)+tipo(n,f'{R}/../{n}','../')
     restaurante='ementa' in c;verbo='reservo mesa' if restaurante else 'peço quarto' if n=='green-stay-house' else 'marco'
     chama=c['nav'][-1][1];fecho=f'<section class="fecho"><h2>{c["cont"][0]}</h2><a class="bt" href="{b}contactos/">{chama}</a></section>'
     P={}

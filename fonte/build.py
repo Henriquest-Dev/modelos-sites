@@ -4,6 +4,7 @@ from urllib.parse import quote
 import re,json,sys,os,shutil,subprocess
 from dados import D
 from paginas import D0,T,C
+from tipos import tipo
 from interior import *
 R=os.path.dirname(os.path.abspath(__file__));NM=os.environ.get('NM','/tmp/w/node_modules');F=json.load(open(R+'/fotos.json'))
 L={'barbearia-todi':['anybody:standard'],'old-beard':['grenze-gotisch:wght','alegreya:wght'],'lisao-barber':['big-shoulders-display:wght','cabin:standard'],'meia-tigela':['grandstander:wght','figtree:wght'],'a-nossa-tasca':['bricolage-grotesque:wdth'],
@@ -37,7 +38,7 @@ for n in sys.argv[1:] or L:
     o=f'{R}/../{n}';os.makedirs(o,exist_ok=True);S=f'{R}/src/{n}'
     h=open(S+'.html').read()
     ff=''
-    for x in L[n]:
+    for x in L[n] if n=='old-beard' else []:
         f,e=x.split(':');shutil.copy(f'{NM}/@fontsource-variable/{f}/files/{f}-latin-{e}-normal.woff2',f'{o}/{f}.woff2')
         w={'anybody':'50% 150%','archivo':'62% 125%','nunito-sans':'75% 125%'}.get(f,'75% 100%')
         ff+=f'@font-face{{font-family:"{f}";src:url({f}.woff2) format("woff2");font-weight:100 900;font-stretch:{w};font-display:swap}}\n'
@@ -46,7 +47,7 @@ for n in sys.argv[1:] or L:
         h=re.sub(r'\{\{topo\|([^|]*)\|([^}]*)\}\}',lambda m:cabeca(d,m[1],m[2]),h);h=re.sub(r'\{\{onde\|([^}]*)\}\}',lambda m:onde(d,m[1]),h);h=re.sub(r'\{\{form\|([^|]*)\|([^|]*)\|([^}]*)\}\}',lambda m:form(m[1],m[2],m[3]),h)+'<script type="module" src="app.js"></script></body></html>'
 
         for g in re.findall(r'src="img/([\w.-]+)"',h):os.makedirs(o+'/img',exist_ok=True);shutil.copy(R+'/img/'+g,o+'/img/'+g)
-    css=ff+open(R+'/src/comum.css').read()+(open(R+'/src/novos.css').read() if d else '')+raiz(n)+cssnav(R)+open(S+'.css').read()+rcss(R,n)
+    css=ff+open(R+'/src/comum.css').read()+(open(R+'/src/novos.css').read() if d else '')+raiz(n)+cssnav(R)+open(S+'.css').read()+rcss(R,n)+tipo(n,o,'')
     h=entrada(h,n);h=re.sub(r'<img [^>]*\bf="[^>]*>',img,h)
     h=re.sub(r'\{\{logo:(\w+)\|([^}]*)\}\}',lambda m:open(f'{R}/logos/{m[1]}.svg').read().replace('<svg ',f'<svg role="img" aria-label="{m[2]}" ',1).replace(' version="1.1"',''),h)
     h=h.replace('{{css}}',css);open(o+'/index.html','w').write(h)

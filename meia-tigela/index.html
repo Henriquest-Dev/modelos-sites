@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#12291f">
-<title>Meia Tigela, restaurante no Jardim Nangade, Maputo</title><style>@font-face{font-family:"grandstander";src:url(grandstander.woff2) format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"figtree";src:url(figtree.woff2) format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap}
-*{box-sizing:border-box;margin:0}
+<title>Meia Tigela, restaurante no Jardim Nangade, Maputo</title><style>*{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -52,7 +50,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}.palco::after{content:""
 .selo::before,.reserva::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background:inherit;-webkit-mask:radial-gradient(circle at 24px 24px,#000 23px,#0000 24px) 0 0/48px 22px repeat-x;mask:radial-gradient(circle at 24px 24px,#000 23px,#0000 24px) 0 0/48px 22px repeat-x}
 .selo img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:clamp(26px,4vw,60px) clamp(26px,4vw,60px) clamp(26px,4vw,60px) 6px;transform:rotate(-2.5deg)}.selo h2{font-size:clamp(42px,6.4vw,110px)}.selo p{font-size:21px;margin-top:22px;max-width:30em}
 .reserva{position:relative;background:var(--folha);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);padding:clamp(70px,9vw,150px) var(--lado)}.reserva h2{font-size:clamp(48px,6.4vw,110px)}
-form{display:grid;gap:28px;align-content:start}.gente{font:800 clamp(28px,3vw,46px)/1.2 grandstander,sans-serif}.gente input{display:block;width:100%;height:46px;accent-color:var(--laranja);margin-top:6px}.gente output{color:var(--laranja)}.gente output::after{content:" à mesa";color:#fff}
+form{display:grid;gap:28px;align-content:start}.gente{font:800 clamp(28px,3vw,46px)/1.2 Titulo,sans-serif}.gente input{display:block;width:100%;height:46px;accent-color:var(--laranja);margin-top:6px}.gente output{color:var(--laranja)}.gente output::after{content:" à mesa";color:#fff}
 .fichas legend,.par label{font-weight:650}.fichas span{border-radius:24px}.fichas input:checked+span{background:var(--laranja);color:#000;box-shadow:none;font-weight:700}.par{display:flex;flex-wrap:wrap;gap:16px}.par label{display:grid;gap:8px;flex:1 1 180px}.par select,.par input{min-height:52px;padding:8px 16px;border:0;border-radius:16px;background:#fff;color:#000;width:100%}
 .previa{background:#dcf8c6;color:#000;padding:14px 18px;border-radius:20px 20px 4px 20px;max-width:32em}form .bt{justify-self:start}form .bt:hover{background:#fff;color:#000}.mini{font-size:16px;margin-top:-14px}
 .onde iframe{height:380px;border-radius:40px 40px 40px 6px;margin-bottom:26px}address{font-size:25px;font-weight:700}address small{display:block;font-size:18px;font-weight:400}.onde p{margin:8px 0 20px}td{border-top:1px solid #3d6a57}.hoje{color:var(--laranja);font-weight:700}
@@ -60,9 +58,18 @@ form{display:grid;gap:28px;align-content:start}.gente{font:800 clamp(28px,3vw,46
 
 @property --p{syntax:'<number>';inherits:false;initial-value:1}@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
 .rl main{overflow-x:clip}.rl h2,.rl h1{text-wrap:wrap}.rl .guia a{overflow:clip}
+
+@media(max-width:800px){.nv:not(.ab)>div{flex-wrap:nowrap}.nv a,.nv button{white-space:nowrap;padding-left:13px!important;padding-right:13px!important;font-size:16px;min-width:0;flex:none}.nv .casa0{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
+#hor td,#hor th,.ementa,#lista td{font-variant-numeric:lining-nums tabular-nums}
 .sg{--s:120px;mask:radial-gradient(circle at 50% 50%,#000 calc(var(--p)*74%),#0000 calc(var(--p)*74% + 2%)) 50% 50%/var(--s) var(--s)}
 .rl .grande{display:block;width:calc(100% + 2*var(--lado));max-width:none;box-sizing:border-box;position:relative;height:100svh;margin:calc(-1*clamp(70px,9vw,150px)) calc(-1*var(--lado)) 0;overflow:hidden;padding:0;background:var(--agua)}.rl .fazer .grande img{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto;border-radius:0}.rl .grande>div{position:absolute;left:0;right:0;bottom:0;padding:120px var(--lado) clamp(30px,7svh,80px);background:linear-gradient(#0000,#0a1d14e6);color:#fff}.rl .grande h2{font-size:clamp(52px,8vw,140px)}
 .cordao{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}.cordao path{fill:none;stroke:#1a120a;stroke-width:3}.fazer>article{z-index:2;position:relative}.lamp{position:absolute;z-index:1;opacity:0;width:18px;height:23px;margin:2px 0 0 -9px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#6d665a;box-shadow:inset 0 5px 0 #1a120a;pointer-events:none}.lamp.on{opacity:1;background:#ffe9a6;box-shadow:inset 0 5px 0 #1a120a,0 0 26px 9px #ffd36a90}
+
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:100 950;size-adjust:104%;font-display:swap}@font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;size-adjust:100%;font-display:swap}
+:root{--f:Texto,system-ui,sans-serif;--f0:Texto,system-ui,sans-serif;--fh:Titulo,Georgia,serif;--fh0:Titulo,Georgia,serif}
+body,button,input,select,textarea,.nv,.nv button{font-family:Texto,system-ui,sans-serif;font-stretch:100%;font-variant-numeric:lining-nums}
+h1,h2,h3,.rodape b,.factos b{font-family:Titulo,Georgia,serif!important;font-weight:700!important;font-stretch:100%!important;font-style:normal;font-synthesis:none;letter-spacing:-.01em!important;line-height:1.08!important;font-variant-numeric:lining-nums}
+
 </style></head><body>
 <p class="aviso">Proposta de site para o Meia Tigela. Ainda não é o site oficial. Fotografias do perfil do restaurante no Google.</p>
 

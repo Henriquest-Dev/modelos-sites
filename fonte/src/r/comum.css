@@ -1,2 +1,5 @@
 @property --p{syntax:'<number>';inherits:false;initial-value:1}@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
 .rl main{overflow-x:clip}.rl h2,.rl h1{text-wrap:wrap}.rl .guia a{overflow:clip}
+
+@media(max-width:800px){.nv:not(.ab)>div{flex-wrap:nowrap}.nv a,.nv button{white-space:nowrap;padding-left:13px!important;padding-right:13px!important;font-size:16px;min-width:0;flex:none}.nv .casa0{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
+#hor td,#hor th,.ementa,#lista td{font-variant-numeric:lining-nums tabular-nums}

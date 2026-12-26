@@ -46,7 +46,7 @@ function liga(){
  $$('.ementa li').forEach(l=>gsap.from(l,{opacity:.12,x:-26,ease:'none',scrollTrigger:{trigger:l,start:'top 96%',end:'top 72%',scrub:.3}}));
  const g=$('.gal');if(g&&!mob){if(g.classList.contains('tira')){g.style.overflow='hidden';fixa(g,2.4,tl=>tl.to(g,{scrollLeft:()=>g.scrollWidth-g.clientWidth}),{start:'center center'})}else $$('li',g).forEach((l,i)=>anda(l,[{y:(i%3)*46},{y:-(i%3)*46}],{g:l}))}
  if(dentro&&casa.dentro)casa.dentro();
- const no=$('.rodape b');if(no)document.fonts.ready.then(()=>{const s=new SplitText(no,{type:'words,chars',tag:'span'});gsap.from(s.chars,{yPercent:90,opacity:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'.rodape',start:'top 95%',end:'top 45%',scrub:.5}})});
+ const no=$('.rodape b');if(no)document.fonts.ready.then(()=>{const s=new SplitText(no,{type:'words,chars',tag:'span'});gsap.from(casa.mao?s.words:s.chars,{yPercent:90,opacity:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'.rodape',start:'top 95%',end:'top 45%',scrub:.5}})});
  let tm;const re=()=>{clearTimeout(tm);tm=setTimeout(()=>ST.refresh(),180)};$$('img').forEach(m=>m.complete||m.addEventListener('load',re,{once:true}));addEventListener('load',re);
 }
 if(!calmo)liga();

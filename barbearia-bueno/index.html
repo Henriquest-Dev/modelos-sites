@@ -1,5 +1,4 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#111111"><title>Barbearia Bueno, Setúbal</title><style>@font-face{font-family:"bitter";src:url(bitter.woff2) format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap}
-*{box-sizing:border-box;margin:0}
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#111111"><title>Barbearia Bueno, Setúbal</title><style>*{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -60,9 +59,18 @@ header{position:sticky;top:0;z-index:20;height:0}header .bt{position:absolute;ri
 
 @property --p{syntax:'<number>';inherits:false;initial-value:1}@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
 .rl main{overflow-x:clip}.rl h2,.rl h1{text-wrap:wrap}.rl .guia a{overflow:clip}
+
+@media(max-width:800px){.nv:not(.ab)>div{flex-wrap:nowrap}.nv a,.nv button{white-space:nowrap;padding-left:13px!important;padding-right:13px!important;font-size:16px;min-width:0;flex:none}.nv .casa0{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
+#hor td,#hor th,.ementa,#lista td{font-variant-numeric:lining-nums tabular-nums}
 .sg{mask:linear-gradient(0deg,#000 calc(var(--p)*140% - 40%),#0000 calc(var(--p)*140%))}
 .rl .montra{height:100svh;overflow:hidden}.rl .montra>img{height:100%}.rl .montra div:not(.capa0){position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(24px,3.4vw,54px) var(--lado)}.montra .capa0{align-items:stretch;gap:0;position:absolute;inset:0;display:flex;z-index:2;padding:0;background:none}.capa0 i{flex:1;margin-right:-1px;background:#f7f1e6}.capa0 i:nth-child(2n){background:#111}
 @media(max-width:800px){.rl .montra h2{font-size:34px}.rl .montra div:not(.capa0){gap:12px}}
+
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:100 950;size-adjust:86%;font-display:swap}@font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;size-adjust:100%;font-display:swap}
+:root{--f:Texto,system-ui,sans-serif;--f0:Texto,system-ui,sans-serif;--fh:Titulo,Georgia,serif;--fh0:Titulo,Georgia,serif}
+body,button,input,select,textarea,.nv,.nv button{font-family:Texto,system-ui,sans-serif;font-stretch:100%;font-variant-numeric:lining-nums}
+h1,h2,h3,.rodape b,.factos b{font-family:Titulo,Georgia,serif!important;font-weight:700!important;font-stretch:100%!important;font-style:normal;font-synthesis:none;letter-spacing:-.015em!important;line-height:0.93!important;font-variant-numeric:lining-nums}
+.rodape b,.fr h1{text-transform:uppercase;letter-spacing:.05em!important}
 </style></head><body><p class="aviso">Proposta de site para Barbearia Bueno. Ainda não é o site oficial. Fotografias publicadas no perfil do Google.</p>
 <div class="nv" role="navigation" aria-label="Páginas"><div><a class="casa0" href="./">Barbearia Bueno</a><div class="ls"><a href="servicos/">Serviços</a><a href="sobre/">A barbearia</a><a href="galeria/">Trabalhos</a></div><a class="cta" href="contactos/">Marcar</a><button type="button" aria-expanded="false">Menu</button></div></div><main>
 <section id="corte"><div class="palco"><canvas id="c" class="c3d" role="img" aria-label="Cabeça vista de trás em 3D: a máquina passa e deixa o degradê feito"></canvas>
